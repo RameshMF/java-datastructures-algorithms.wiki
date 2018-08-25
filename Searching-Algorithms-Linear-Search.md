@@ -75,6 +75,10 @@ Output:
 ```
 Should be found: 30. Found 30 at index 2. An array length 5
 ```
+Time complexity of this algorithm is O(n).This is because in the worst case we need to scan the complete array. But in the average case it reduces the complexity even though the growth rate is the same. Space complexity: O(1).
+
+**Note:** For the above algorithm we can make further improvement by incrementing the index at a faster rate (say, 2). This will reduce the number of comparisons for searching in the sorted list.
+
 ## Complete Program
 ```java
 /**
@@ -142,7 +146,4 @@ Output:
 Should be found: 9. Found 9 at index 10. An array length 14
 Should be found: 30. Found 30 at index 2. An array length 5
 ```
-Time complexity of this algorithm is O(n).This is because in the worst case we need to scan the complete array. But in the average case it reduces the complexity even though the growth rate is the same. Space complexity: O(1).
-
-**Note:** For the above algorithm we can make further improvement by incrementing the index at a faster rate (say, 2). This will reduce the number of comparisons for searching in the sorted list.
 
