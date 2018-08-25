@@ -1,6 +1,6 @@
 In this article, we will learn how to implement Stack using fixed size Array. 
 
-## Implementation of Stack using Fixed Size Array
+## Stack Implementation using Array
 In the array, we add elements from left to right and use a variable to keep track of the index of the top element. The array storing the stack elements may become full. A push operation will then throw a full stack exception. Similarly, if we try deleting an element from an empty stack it will throw a stack empty exception.
 
 The input to below program
