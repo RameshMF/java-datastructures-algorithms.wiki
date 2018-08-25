@@ -134,3 +134,15 @@ Output:
 	at com.javaguides.javads.stacks.FixedSizeArrayStack.push(FixedSizeArrayStack.java:47)
 	at com.javaguides.javads.stacks.FixedSizeArrayStack.main(FixedSizeArrayStack.java:88)
 ```
+## Performance & Limitations
+### Performance
+Let n be the number of elements in the stack. The complexities of stack operations with this representation can be given as:
+* Space Complexity (for n push operations) O(n)
+* Time Complexity of push() O(1)
+* Time Complexity of pop() O(1)
+* Time Complexity of size() O(1)
+* Time Complexity of isEmpty() O(1)
+* Time Complexity of isFullStack() O(1)
+* Time Complexity of deleteStack() O(1)
+### Limitations
+The maximum size of the stack must first be defined and it cannot be changed. Trying to push a new element into a full stack causes an implementation-specific exception.
