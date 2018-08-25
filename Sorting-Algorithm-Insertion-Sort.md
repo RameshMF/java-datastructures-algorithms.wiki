@@ -56,7 +56,8 @@ Before Sorting an array : [20, 10, 5, 6, 2, 3, 4]
 After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
 ```
 ## Generic Implementation
-We learn how to create generic implementation of Insertion Sort algorithm so that we can sorting Intger, String, Double etc.
+We learn how to create generic implementation of Insertion Sort algorithm so that we can sorting Intger, String, Double etc. Sorts according to the natural ordering of its elements. Wrapper classes and String internally implement the Comparable interface.
+
 This program demonstrates sorting Integer and String array using Insertion Sort Algorithm.
 ```java
 import java.util.Arrays;
