@@ -136,3 +136,12 @@ Output:
 ```
 Search element found in location index : 7
 ```
+**Time Complexity:**
+The time complexity of Binary Search can be written as
+```
+T(n) = T(n/2) + c 
+```
+
+**Auxiliary Space:** O(1) in case of iterative implementation. In case of recursive implementation, O(Logn) recursion call stack space.
+
+**Algorithmic Paradigm:** Decrease and Conquer.
