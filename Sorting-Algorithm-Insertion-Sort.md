@@ -22,7 +22,7 @@ import java.util.Arrays;
 
 public class InsertionSort {
 	/* Function to sort array using insertion sort */
-	void sort(int arr[]) {
+	private void insertionSort(int arr[]) {
 		int n = arr.length;
 		for (int i = 1; i < n; ++i) {
 			int key = arr[i];
@@ -41,11 +41,11 @@ public class InsertionSort {
 	}
 
 	public static void main(String args[]) {
-		SelectionSort selectionSortb = new SelectionSort();
+		InsertionSort insertionSort = new InsertionSort();
 		int arr[] = { 20, 10, 5, 6, 2, 3, 4 };
 
 		System.out.println("Before Sorting an array : " + Arrays.toString(arr));
-		selectionSortb.selectionSort(arr);
+		insertionSort.insertionSort(arr);
 		System.out.println("After Sorting an array : " + Arrays.toString(arr));
 	}
 }
