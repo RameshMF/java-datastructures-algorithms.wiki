@@ -6,7 +6,7 @@ In the array, we add elements from left to right and use a variable to keep trac
 The input to below program
 * Stack size : 5
 * Push elements to stack: 5, 8, 2, 9
-Output:
+* Output:
 ```
 *********************Stack Array Implementation*********************
 Print stack elements before pop(): [5, 8, 2, 9]
