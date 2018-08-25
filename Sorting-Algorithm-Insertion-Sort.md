@@ -55,7 +55,79 @@ Output:
 Before Sorting an array : [20, 10, 5, 6, 2, 3, 4]
 After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
 ```
+## Generic Implementation
+We learn how to create generic implementation of Insertion Sort algorithm so that we can sorting Intger, String, Double etc.
+This program demonstrates sorting Integer and String array using Insertion Sort Algorithm.
+```java
+import java.util.Arrays;
 
+/**
+ * Insertion sort is a simple sorting algorithm: a comparison sort in which the
+ * sorted array (or list) is built one entry at a time. It is much less
+ * efficient on large lists than more advanced algorithms such as quicksort,
+ * heapsort, or merge sort.
+ * 
+ * @author Ramesh Fadatare
+ */
+public class InsertionSort<T extends Comparable<T>> {
+
+	private InsertionSort() {
+	}
+
+	public static <T extends Comparable<T>> T[] sort(T[] unsorted) {
+		int length = unsorted.length;
+		for (int i = 1; i < length; i++) {
+			sort(i, unsorted);
+		}
+		return unsorted;
+	}
+
+	private static <T extends Comparable<T>> void sort(int i, T[] unsorted) {
+		for (int j = i; j > 0; j--) {
+			T jthElement = unsorted[j];
+			T jMinusOneElement = unsorted[j - 1];
+			if (jthElement.compareTo(jMinusOneElement) < 0) {
+				unsorted[j - 1] = jthElement;
+				unsorted[j] = jMinusOneElement;
+			} else {
+				break;
+			}
+		}
+	}
+
+	public static void main(String[] args) {
+		Integer arr[] = { 20, 10, 5, 6, 2, 3, 4 };
+
+		System.out.println("--------Sorting integer array using insertion sort algorithm--------");
+		System.out.println();
+		System.out.println("Before Sorting an array : " + Arrays.toString(arr));
+		InsertionSort.sort(arr);
+		System.out.println("After Sorting an array : " + Arrays.toString(arr));
+		
+		System.out.println();
+		System.out.println("--------Sorting String array using insertion sort algorithm--------");
+		System.out.println();
+		
+		String[] stringArray = { "c", "a", "e", "b", "d" };
+		System.out.println("Before sorting the array elements : " + Arrays.toString(stringArray));
+		InsertionSort.sort(stringArray);
+		System.out.println("After sorting the array elements : " + Arrays.toString(stringArray));
+
+	}
+}
+```
+Output:
+```
+--------Sorting integer array using insertion sort algorithm--------
+
+Before Sorting an array : [20, 10, 5, 6, 2, 3, 4]
+After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
+
+--------Sorting String array using insertion sort algorithm--------
+
+Before sorting the array elements : [c, a, e, b, d]
+After sorting the array elements : [a, b, c, d, e]
+```
 ## Performance
 If every element is greater than or equal to every element to its left, the running time of insertion sort is Θ(n). This situation occurs if the array starts out already sorted, and so an already-sorted array is the best case for insertion sort.
 
