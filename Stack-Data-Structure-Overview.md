@@ -1,12 +1,14 @@
 ## What is a Stack?
 A stack is an ordered list in which insertion and deletion are done at one end, called top. The last element inserted is the first one to be deleted. Hence, it is called the Last in First out (LIFO) or First in Last out (FILO) list.
 
-Example: A pile of plates in a cafeteria is a good example of a stack. The plates are added to the stack as they are cleaned and they are placed on the top. When a plate, is required it is taken from the top of the stack. The first plate placed on the stack is the last one to be used.
+### Stack Example
+A pile of plates in a cafeteria is a good example of a stack. The plates are added to the stack as they are cleaned and they are placed on the top. When a plate, is required it is taken from the top of the stack. The first plate placed on the stack is the last one to be used.
 
+### Stack Concepts
 1. When an element is inserted in a stack, the concept is called a push.
 2. When an element is removed from the stack, the concept is called pop. 
-3. Trying to pop out an empty stack is called underflow 
-4. Trying to push an element in a full stack is called overflow.
+3. Trying to pop out an empty stack is called underflow (treat as Exception).
+4. Trying to push an element in a full stack is called overflow (treat as Exception).
 
 ## Stack Operations
 The following operations make a stack an Abstract Data Type. For simplicity, assume the data is an integer type.
