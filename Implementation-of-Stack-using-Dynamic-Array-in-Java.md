@@ -176,4 +176,5 @@ Let n be the number of elements in the stack. The complexities for operations wi
 * Time Complexity of isEmpty() O(1)
 * Time Complexity of isStackFull () O(1)
 * Time Complexity of deleteStack() O(1)
+
 Note: Too many doublings may cause memory overflow exception.
