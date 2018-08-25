@@ -1,5 +1,5 @@
 In this article, we will discuss how to implement Stack using ArrayList.
-## Implementation of a Stack using Array List
+## Stack Implementation using Array List
 This is an ArrayList Implementation of a stack, Where size is not a problem we can extend the stack as much as we want.
 ```java
 import java.util.ArrayList;
