@@ -158,3 +158,13 @@ Let n be the number of elements in the stack. The complexities for operations wi
 * Time Complexity of top() O(1)
 * Time Complexity of isEmpty() O(1)
 * Time Complexity of deleteStack() O(n)
+
+## Comparing Array Implementation & Linked List Implementation
+### Array Implementation
+* Operations take constant time.
+* Expensive doubling operation every once in a while.
+* Any sequence of n operations (starting from empty stack) - “amortized” bound takes time proportional to n.
+### Linked List Implementation
+* Grows and shrinks gracefully.
+* Every operation takes constant time O(1).
+* Every operation uses extra space and time to deal with references.
