@@ -83,7 +83,7 @@ Output:
 Before Sorting an array : [20, 10, 5, 6, 2, 3, 4]
 After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
 ```
-## Simple Implementation of Quick sort
+## Generic Implementation of Quick sort
 We learn how to create a generic implementation of Quick Sort algorithm so that we can sorting Integer, String, Double etc. This program sorts according to the natural ordering of its elements. Wrapper classes and String internally implement the Comparable interface.
 
 This program demonstrates sorting Integer and String array using Quick Sort Algorithm.
