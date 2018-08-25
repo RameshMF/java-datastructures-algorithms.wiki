@@ -1,6 +1,6 @@
 In previous articles, we have seen an implementation of Stack using Array, Dynamic Array, Linked List and Array List but we have stored only single type of data like an integer. In this article, we will discuss how to push and pop any data type to Stack.
 
-## Generic Implementation of Stack
+## Generic Stack Implementation
 
 In this program, we will perform stack operations(push, pop etc) on input integer and String data.
 ```java
