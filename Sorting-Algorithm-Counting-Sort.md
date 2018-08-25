@@ -145,3 +145,9 @@ After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
 
 **Auxiliary Space:** O(n+k)
 
+## Limitation of Counting Sort
+* It is effective when range is not greater than number of object.
+* It is not comparison based complexity.
+* It is also used as sub-algorithm for different algorithm.
+* It uses partial hashing technique to count the occurrence.
+* It is also used for negative inputs.
