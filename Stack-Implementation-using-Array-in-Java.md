@@ -34,14 +34,8 @@ In the array, we add elements from left to right and use a variable to keep trac
 The input to below program
 * Stack size : 5
 * Push elements to stack: 5, 8, 2, 9
-* Output:
-```
-*********************Stack Array Implementation*********************
-Print stack elements before pop(): [5, 8, 2, 9]
-Size of stack : 4
-Pop element from Stack : 9
-Print stack elements after opo() : [5, 8, 2]
-```
+
+### Stack Program Implementation using Fixed Size Array
 
 ```java
 /**
