@@ -3,7 +3,7 @@ A queue is an ordered list in which insertions are done at one end (rear) and de
 
 A queue is a data structure used for storing data (similar to Linked Lists and Stacks). In queue, the order in which data arrives is important. In general, a queue is a line of people or things waiting to be served in sequential order starting at the beginning of the line or sequence.
 
-Queue Concepts
+## Queue Concepts
 * When an element is inserted in a queue, the concept is called _EnQueue_.
 * When an element is removed from the queue, the concept is called _DeQueue_.
 * _DeQueueing_ an empty queue is called underflow (treat as Exception).
@@ -13,7 +13,9 @@ Queue Concepts
 Queue operations may involve initializing or defining the queue, utilizing it, and then completely erasing it from the memory. Here we shall try to understand the basic operations associated with queues −
 * enqueue() − add (store) an item to the queue.
 * dequeue() − remove (access) an item from the queue.
+
 Few more functions are required to make the above-mentioned queue operation efficient. These are −
+
 * peek() − Gets the element at the front of the queue without removing it.
 * isfull() − Checks if the queue is full.
 * isempty() − Checks if the queue is empty.
