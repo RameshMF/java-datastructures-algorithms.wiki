@@ -3,18 +3,50 @@ A queue is an ordered list in which insertions are done at one end (rear) and de
 
 A queue is a data structure used for storing data (similar to Linked Lists and Stacks). In queue, the order in which data arrives is important. In general, a queue is a line of people or things waiting to be served in sequential order starting at the beginning of the line or sequence.
 
-Similar to Stacks, special names are given to the two changes that can be made to a queue. When an element is inserted in a queue, the concept is called _EnQueue_, and when an element is removed from the queue, the concept is called _DeQueue_. _DeQueueing_ an empty queue is called underflow and EnQueuing an element in a full queue is called overflow. Generally, we treat them as exceptions. As an example, consider the snapshot of the queue.
+Queue Concepts
+* When an element is inserted in a queue, the concept is called _EnQueue_.
+* When an element is removed from the queue, the concept is called _DeQueue_.
+* _DeQueueing_ an empty queue is called underflow (treat as Exception).
+* EnQueuing an element in a full queue is called overflow (treat as Exception).
 
 ## Queue Operations
-The following operations make a queue an ADT. Insertions and deletions in the queue must follow the FIFO scheme. For simplicity, we assume the elements are integers.
+Queue operations may involve initializing or defining the queue, utilizing it, and then completely erasing it from the memory. Here we shall try to understand the basic operations associated with queues −
+* enqueue() − add (store) an item to the queue.
+* dequeue() − remove (access) an item from the queue.
+Few more functions are required to make the above-mentioned queue operation efficient. These are −
+* peek() − Gets the element at the front of the queue without removing it.
+* isfull() − Checks if the queue is full.
+* isempty() − Checks if the queue is empty.
 
-### Main Queue Operations
-* enQueue(int data): Inserts an element at the end of the queue
-* int deQueue(): Removes and returns the element at the front of the queue
-Auxiliary Queue Operations
-* int Front(): Returns the element at the front without removing it
-* int QueueSize(): Returns the number of elements stored in the queue
-* int IsEmptyQueue(): Indicates whether no elements are stored in the queue or not
+In queue, we always dequeue (or access) data, pointed by a front pointer and while enqueuing (or storing) data in the queue we take help of rear pointer.
+
+### Enqueue Operation
+Queues maintain two data pointers, front and rear. Therefore, its operations are comparatively difficult to implement than that of stacks.
+
+The following steps should be taken to enqueue (insert) data into a queue −
+
+Step 1 − Check if the queue is full.
+
+Step 2 − If the queue is full, produce overflow error and exit.
+
+Step 3 − If the queue is not full, increment rear pointer to point the next empty space.
+
+Step 4 − Add data element to the queue location, where the rear is pointing.
+
+Step 5 − return success.
+
+### Dequeue Operation
+Accessing data from the queue is a process of two tasks − access the data where front is pointing and remove the data after access. The following steps are taken to perform dequeue operation −
+
+Step 1 − Check if the queue is empty.
+
+Step 2 − If the queue is empty, produce underflow error and exit.
+
+Step 3 − If the queue is not empty, access the data where front is pointing.
+
+Step 4 − Increment front pointer to point to the next available data element.
+
+Step 5 − Return success.
 
 ## Exceptions
 Similar to other Queue Operations, executing _DeQueue_ on an empty queue throws an “Empty Queue Exception” and executing _EnQueue_ on a full queue throws a “Full Queue Exception”.
