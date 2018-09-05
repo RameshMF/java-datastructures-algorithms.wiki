@@ -1,4 +1,14 @@
-This is another way of implementing queues is by using Linked list. The _EnQueue_ operation is implemented by inserting an element at the end of the list. The _DeQueue_ operation is implemented by deleting an element from the beginning of the list.
+In this article, we will discuss the implementation of Queue using Linked List. In the previous article, we have seen the array implementation which can not be used for the large-scale applications where the queues are implemented. One of the alternatives of array implementation is linked list implementation of a queue.
+
+The _EnQueue_ operation is implemented by inserting an element at the end of the list. The _DeQueue_ operation is implemented by deleting an element from the beginning of the list.
+
+In a linked queue, each node of the queue consists of two parts i.e. data part and the link part. Each element of the queue points to its immediate next element in the memory.
+
+In the linked queue, there are two pointers maintained in the memory i.e. front pointer and rear pointer. The front pointer contains the address of the starting element of the queue while the rear pointer contains the address of the last element of the queue.
+
+Insertion and deletions are performed at rear and front end respectively. If front and rear both are NULL, it indicates that the queue is empty.
+
+The linked representation of queue is shown in the following figure.
 
 ## Queue Implementation using Linked List
 
