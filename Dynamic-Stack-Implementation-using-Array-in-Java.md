@@ -1,34 +1,22 @@
-First, let’s consider how we implemented a simple array based stack. We took one index variable top which points to the index of the most recently inserted element in the stack. To insert (or push) an element, we increment top index and then place the new element at that index. 
+In this article, we will learn how to implementation of dynamic Stack using an Array. 
+In array implementation, the stack is formed by using the array. All the operations regarding the stack are performed using arrays.
 
-Similarly, to delete (or pop) an element we take the element at top index and then decrement the top index. We represent an empty queue with top value equal to –1.
+First, let’s consider how we implemented a simple array based stack in our previous article. We took one index variable top which points to the index of the most recently inserted element in the stack. To insert (or push) an element, we increment top index and then place the new element at that index. 
+
+Similarly, to delete (or pop) an element we take the element at top index and then decrement the top index. We represent an empty queue with a top value equal to –1.
 
 Now, let's implement Stack using a dynamic array that is if the array is full, create a new array of twice the size, and copy the items. With this approach, pushing n items takes time proportional to n (not n2).
 
-## Implementation of Stack using Dynamic Array
+## Dynamic Stack Implementation using Array 
 The input to below program
 
 * Stack size: : 2
 * Push elements to stack: 5, 8, 2, 9
-* Output:
-```
-*********************Stack Array Implementation*********************
-false
-true
-9
-9
-2
-```
-Note that the size of Stack is 2 and 4 elements we will push to Stack.
+
+Please refer the comments on each stack operations are self-descriptive.
 ```java
 /**
- * This class implements a Dynamic Stack using regular array 
- *
- * A stack is exactly what it sounds like. An element gets added to the top of
- * the stack and only the element on the top may be removed. This is an example
- * of an array implementation of a Stack. So an element can only be added/removed
- * from the end of the array. In theory stack have no fixed size, but with an
- * array implementation it does.
- *
+ * This class implements a Dynamic Stack using a regular array 
  * @author Ramesh Fadatare
  *
  */
