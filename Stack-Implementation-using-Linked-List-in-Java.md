@@ -1,8 +1,8 @@
 In this article, we will discuss Stack implementation using Linked List in Java. Instead of using an array, we can also use a linked list to implement a stack. Linked list allocates the memory dynamically. However, time complexity in both the scenario is the same for all the operations i.e. push, pop and peek.
 
-In linked list implementation of a stack, the nodes are maintained non-contiguously in the memory. Each node contains a pointer to its immediate successor node in the stack. Stack is said to be overflown if the space left in the memory heap is not enough to create a node. the Instead of using array, we can also use linked list to implement stack. Linked list allocates the memory dynamically. However, time complexity in both the scenario is same for all the operations i.e. push, pop and peek.
+In the linked list implementation of a stack, the nodes are maintained non-contiguously in the memory. Each node contains a pointer to its immediate successor node in the stack. A Stack is said to be overflown if the space left in the memory heap is not enough to create a node.
 
-Push operation is implemented by inserting an element at the beginning of the list. Pop operation is implemented by deleting the node from the beginning (the header/top node).
+The push operation is implemented by inserting an element at the beginning of the list. A pop operation is implemented by deleting the node from the beginning (the header/top node).
 
 ## Implementation of a Stack using Linked List
 
