@@ -43,8 +43,7 @@ public class StackUsingArrayList {
 		if (!isEmpty()) { // checks for an empty Stack
 
 			int popValue = stackList.get(stackList.size() - 1);
-			stackList.remove(stackList.size() - 1); // removes the poped element
-													// from the list
+			stackList.remove(stackList.size() - 1); // removes the poped element													
 			return popValue;
 		} else {
 			System.out.print("The stack is already empty  ");
@@ -59,12 +58,11 @@ public class StackUsingArrayList {
 	 * @return true if stack is empty
 	 */
 	boolean isEmpty() {
-		if (stackList.isEmpty())
+		if (stackList.isEmpty()){
 			return true;
-
-		else
+		} else {
 			return false;
-
+                }
 	}
 
 	/**
