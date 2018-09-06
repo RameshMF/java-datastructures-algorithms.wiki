@@ -1,6 +1,9 @@
+In this article, we will learn in details about the Linear Search algorithm. 
+
+## What is Linear Search?
 In computer science, linear search or sequential search is a method for finding a target value within a list. It sequentially checks each element of the list for the target value until a match is found or until all the elements have been searched.
 
-In this article, we will write code to do linear search with different input like input can be ordered or unordered integer array.
+In this article, we will write code to do a linear search with different input like input can be ordered or unordered integer array.
 
 1. Unordered Linear Search
 1. Sorted/Ordered Linear Search
