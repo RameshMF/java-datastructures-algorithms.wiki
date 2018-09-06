@@ -7,10 +7,34 @@ Simple implementation
 * Stable: Maintains relative order of input data if the keys are same
 * In-place: It requires only a constant amount O(1) of additional memory space
 * Online: Insertion sort can sort the list as it receives it
-### Algorithm
-Every repetition of insertion sort removes an element from the input data and inserts it into the correct position in the already-sorted list until no input elements remain. Sorting is typically done in-place. The resulting array after k iterations has the property where the first k + 1 entries are sorted.
+### How Insertion Sort Works?
+Let's understand how insertion sort works with simple example.
 
-## Implementation
+Step 1: Let's we have input as integer array:
+````
+12, 11, 13, 5, 6
+```
+Let us loop for i = 1 (second element of the array) to 5 (Size of input array)
+
+Step 2: For i = 1, since 11 is smaller than 12, move 12 and insert 11 before 12
+```
+11, 12, 13, 5, 6
+```
+Step 3: For i = 2,  13 will remain at its position as all elements in A[0..i-1] are smaller than 13
+```
+11, 12, 13, 5, 6
+```
+Step 4: For i = 3, 5 will move to the beginning and all other elements from 11 to 13 will move one position ahead of their current position.
+```
+5, 11, 12, 13, 6
+```
+Step 5: For i = 4, 6 will move to a position after 5, and elements from 11 to 13 will move one position ahead of their current position.
+```
+5, 6, 11, 12, 13
+```
+Let's look at the source so that we can understand this flow easily.
+
+## Insertion Sort Implementation in Java
 ```java
 import java.util.Arrays;
 
@@ -55,8 +79,10 @@ Output:
 Before Sorting an array : [20, 10, 5, 6, 2, 3, 4]
 After Sorting an array : [2, 3, 4, 5, 6, 10, 20]
 ```
+We can implement Insertion Sort algorithm as generic so that input can be any data type which implements Comparable interface.
+
 ## Generic Implementation
-We learn how to create generic implementation of Insertion Sort algorithm so that we can sorting Intger, String, Double etc. Sorts according to the natural ordering of its elements. Wrapper classes and String internally implement the Comparable interface.
+Let's create a generic implementation of the Insertion Sort algorithm so that we can sorting Integer, String, Double etc. Sorts according to the natural ordering of its elements. Wrapper classes and String internally implement the Comparable interface.
 
 This program demonstrates sorting Integer and String array using Insertion Sort Algorithm.
 ```java
