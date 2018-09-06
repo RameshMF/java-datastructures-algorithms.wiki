@@ -1,12 +1,27 @@
-Let us consider the problem of searching for a word in a dictionary. Typically, we directly go to some approximate page [say, middle page] and start searching from that point. If the name that we are searching for is the same then the search is complete. If the page is before the selected pages then apply the same process for the first half; otherwise, apply the same process to the second half. Binary search also works in the same way. The algorithm applying such a strategy is referred to as a binary search algorithm.
+In this article, we will learn in details about Binary Search algorithm.
+First, we will discuss some basics like what is searching and why do we need searching and types of searching etc.
 
-Binary search works like algorithm compare the key value with the middle element of the array; if they are unequal, the half in which the key cannot be part of is eliminated, and the search continues for the remaining half until it succeeds.
+## What is Searching?
+In computer science, searching is the process of finding an item with specified properties from a collection of items. The items may be stored as records in a database, simple data elements in arrays, text in files, nodes in trees, vertices and edges in graphs, or they may be elements of other search spaces.
+
+## Why do we need Searching?
+Searching is one of the core computer science algorithms. We know that today’s computers store a lot of information. To retrieve this information proficiently we need very efficient searching algorithms.
+
+There are certain ways of organizing the data that improves the searching process. That means, if we keep the data in proper order, it is easy to search the required element. Sorting is one of the techniques for making the elements ordered. In this article, we will see different searching algorithms.
+
+## Binary Search with Example
+Binary search is a fast search algorithm with run-time complexity of Ο(log n). This search algorithm works on the principle of divide and conquer. For this algorithm to work properly, the data collection should be in the sorted form.
+
+Let us consider the problem of searching for a word in a dictionary. Typically, we directly go to some approximate page [say, middle page] and start searching from that point. If the name that we are searching for is the same then the search is complete. If the page is before the selected pages then apply the same process for the first half; otherwise, apply the same process to the second half. Binary search also works in the same way. The algorithm applying such a strategy is referred to as a binary search algorithm.
 
 **Remember – the key aspect here is that the array is already sorted.**
 
 If the search ends with the remaining half being empty, the key is not in the array.
+## How Binary Search Works?
 
-## Iterative Implementation
+## Binary Search Implementation using Java
+
+### Iterative Implementation
 ```java
 public class BinarySearch {
 
@@ -50,7 +65,7 @@ The _binarySearchIteratively_ method takes a _sortedArray_, _key_ & the _low & h
 
 The middle is the middle index of the _sortedArray_. Now the algorithm runs a while loop comparing the key with the array value of the middle index of the _sortedArray_.
 
-## Recursive Implementation
+### Recursive Implementation
 Now, let’s have a look at a simple, recursive implementation as well:
 ```java
 public class BinarySearch {
@@ -90,7 +105,7 @@ Search element found in location index : 7
 ```
 
 The _binarySearchRecursively_ method accepts a _sortedArray_, _key_, the _low_ and _high_ indexes of the _sortedArray_.
-## Using Arrays.binarySearch()
+### Using Arrays.binarySearch()
 ```java
 public class BinarySearch {
 
@@ -113,7 +128,7 @@ Output:
 ```
 Search element found in location index : 7
 ```
-## Using Collections.binarySearch()
+### Using Collections.binarySearch()
 ```java
 public class BinarySearch {
 
