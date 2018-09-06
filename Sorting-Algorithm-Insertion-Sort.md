@@ -1,3 +1,5 @@
+In this article, we will discuss what is insertion sort, how it works? and how to implement it using Java.
+## What is Insertion Sort Algorithm ?
 Insertion sort is a simple and efficient comparison sort. In this algorithm, each iteration removes an element from the input data and inserts it into the correct position in the list being sorted. The choice of the element being removed from the input is random and this process is repeated until all input elements have gone through.
 ### Advantages
 Simple implementation
@@ -11,7 +13,7 @@ Simple implementation
 Let's understand how insertion sort works with simple example.
 
 Step 1: Let's we have input as integer array:
-````
+```
 12, 11, 13, 5, 6
 ```
 Let us loop for i = 1 (second element of the array) to 5 (Size of input array)
