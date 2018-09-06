@@ -1,5 +1,46 @@
 ## Selection Sort Overview
-Selection sort is an in-place sorting algorithm. Selection sort works well for small files. It is used for sorting the files with very large values and small keys. This is because selection is made based on keys and swaps are made only when equired.
+Selection sort is a simple sorting algorithm. This sorting algorithm is an in-place comparison-based algorithm in which the list is divided into two parts, the sorted part at the left end and the unsorted part at the right end. Initially, the sorted part is empty and the unsorted part is the entire list.
+
+The smallest element is selected from the unsorted array and swapped with the leftmost element, and that element becomes a part of the sorted array. This process continues moving unsorted array boundary by one element to the right.
+
+This algorithm is not suitable for large data sets as its average and worst case complexities are of Ο(n2), where n is the number of items.
+## How Selection Sort Works?
+Consider the following depicted integer array as an example.
+
+diagram 1
+
+For the first position in the sorted list, the whole list is scanned sequentially. The first position where 20 is stored presently, we search the whole list and find that 15 is the lowest value.
+
+diagram 2
+
+So we replace 20 with 15. After one iteration 15, which happens to be the minimum value in the list, appears in the first position of the sorted list.
+
+diagram 3
+
+For the second position, where 23 is residing, we start scanning the rest of the list in a linear manner.
+
+diagram 4
+
+We find that 20 is the second lowest value in the list and it should appear in the second place. We swap these values.
+
+diagram 5
+
+After two iterations, the two least values are positioned at the beginning in a sorted manner.
+
+diagram 6 
+
+Now, check third smallest value in the list 21 and it stayed in the same position.
+
+diagram 7
+
+Let's find fourth smallest value in the list that 23 and replace 25 with 23.
+
+diagram 8
+
+This is an end of an array, after sorting array the final output looks as below:
+
+diagram 9
+
 ### Advantages
 * Easy to implement
 * In-place sort (requires no additional storage space)
