@@ -1,16 +1,30 @@
+In this article, we will learn in details about the Interpolation Search algorithm. 
+
 Interpolation search is an algorithm for searching for a given key in an indexed array that has been ordered by numerical values assigned to the keys (key values). It parallels how humans search through a telephone book for a particular name, the key value by which the book's entries are ordered.
+
+## Position Probing in Interpolation Search
+Interpolation search finds a particular item by computing the probe position. Initially, the probe position is the position of the middle most item of the collection.
+
+diagram here
+
+If a match occurs, then the index of the item is returned. To split the list into two parts, we use the following method −
+```
+mid = Lo + ((Hi - Lo) / (A[Hi] - A[Lo])) * (X - A[Lo])
+
+where −
+   A    = list
+   Lo   = Lowest index of the list
+   Hi   = Highest index of the list
+   A[n] = Value stored at index n in the list
+```
+If the middle item is greater than the item, then the probe position is again calculated in the sub-array to the right of the middle item. Otherwise, the item is searched in the subarray to the left of the middle item. This process continues on the sub-array as well until the size of subarray reduces to zero.
+
+Runtime complexity of interpolation search algorithm is Ο(log (log n)) as compared to Ο(log n) of BST in favorable situations.
+## Interpolation Search Implemenation in Java
 
 ```java
 /**
- * Interpolation search is an algorithm for searching for a given key in an indexed array that has 
- * been ordered by numerical values assigned to the keys (key values). It parallels how humans search 
- * through a telephone book for a particular name, the key value by which the book's entries are ordered.
- * <p>
- * Worst-case performance      O(n)<br>
- * Average performance         O(log(log(n)))<br>
- * <p>
- * @see <a href="https://en.wikipedia.org/wiki/Interpolation_search">Interpolation Search (Wikipedia)</a>
- * <br>
+ * Interpolation search is an algorithm for searching for a given key in an indexed array.
  * @author Ramesh Fadatare
  */
 public class InterpolationSearch {
@@ -68,3 +82,6 @@ Remember array index starts from 0
 The size of the array is : 10
 The element found at index : 9
 ```
+## Reference
+* https://www.tutorialspoint.com/data_structures_algorithms/interpolation_search_algorithm.htm
+* https://en.wikipedia.org/wiki/Interpolation_search
