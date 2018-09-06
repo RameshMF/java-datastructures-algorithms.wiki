@@ -18,8 +18,51 @@ Let us consider the problem of searching for a word in a dictionary. Typically, 
 
 If the search ends with the remaining half being empty, the key is not in the array.
 ## How Binary Search Works?
+For a binary search to work, it is mandatory for the target array to be sorted. We shall learn the process of binary search with a pictorial example. The following is our sorted array and let us assume that we need to search the location of value 10 using binary search.
 
+diagram 1
+
+First, we shall determine half of the array by using this formula −
+```
+mid = low + (high - low) / 2
+```
+Here it is, 0 + (9 - 0 ) / 2 = 4 (integer value of 4.5). So, 4 is the mid of the array.
+
+diagram 2
+
+Now we compare the value stored at location 4, with the value being searched, i.e. 10. We find that the value at location 4 is 8, which is not a match. As the value is greater than 8 and we have a sorted array, so we also know that the target value must be in the upper portion of the array.
+
+diagram 3
+
+We change our low to _mid + 1_ and find the new mid value again.
+```
+low = mid + 1
+mid = low + (high - low) / 2
+```
+Our new mid is 7 now. We compare the value stored at location 7 with our target value 10.
+
+diagram 4
+
+The value stored at location 7 is not a match, rather it is more than what we are looking for. So, the value must be in the lower part from this location.
+
+diagram 5
+
+Hence, we calculate the mid again. This time it is index 5.
+
+diagram 6
+
+We compare the value stored at location 5 with our target value. We find that it is a match.
+
+diagram 7 
+
+We conclude that the target value 10 is stored at location 5.
 ## Binary Search Implementation using Java
+Let's write a source code for binary search in Java. There are many ways we can write logic for binary search:
+1. Iterative implementation
+2. Recursive Implementation
+3. Using Arrays.binarySearch()
+4. Using Collections.binarySearch()
+
 
 ### Iterative Implementation
 ```java
