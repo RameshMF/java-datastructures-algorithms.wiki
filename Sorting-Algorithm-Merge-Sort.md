@@ -1,21 +1,47 @@
-Merge sort is an example of the divide and conquer strategy.
+In this article, we will discuss working and implementation of Merge Sort algorithm.
+
+Merge sort is an example of the divide and conquer strategy. With worst-case time complexity being Ο(n log n), it is one of the most respected algorithms.
+
+Merge sort first divides the array into equal halves and then combines them in a sorted manner.
 
 It works on below principle:
 
 * Divide list into sub list of about half size in each iteration until each sublist has only one element.
 * Merge each sublist repeatedly to create sorted list. It will run until we have only 1 sorted list. This will be the sorted list.
 
-### Important points about Merge Sort
-*  Merging is the process of combining two sorted files to make one bigger sorted file.
-*  Selection is the process of dividing a file into two parts: k smallest elements and n –  largest elements.
-*  Selection and merging are opposite operations
-*  selection splits a list into two lists
-*  merging joins two files to make one file
-*  Merge sort is Quick sort’s complement
-*  Merge sort accesses the data in a sequential manner
-*  This algorithm is used for sorting a linked list
-*  Merge sort is insensitive to the initial order of its input
-*  In Quick sort most of the work is done before the recursive calls. Quick sort starts with the largest subfile and finishes with the small ones and as a result it needs stack. Moreover, this algorithm is not stable. Merge sort divides the list into two parts; then each part is conquered individually. Merge sort starts with the small subfiles and finishes with the largest one. As a result it doesn’t need stack. This algorithm is stable.
+## How Merge Sort Works?
+To understand merge sort, we take an unsorted array as the following −
+
+diagram 1
+
+We know that merge sort first divides the whole array iteratively into equal halves unless the atomic values are achieved. We see here that an array of 8 items is divided into two arrays of size 4.
+
+diagram 2
+
+This does not change the sequence of appearance of items in the original. Now we divide these two arrays into halves.
+
+diagram 3
+
+We further divide these arrays and we achieve atomic value which can no more be divided.
+
+diagram 4
+
+Now, we combine them in exactly the same manner as they were broken down. Please note the color codes given to these lists.
+
+We first compare the element for each list and then combine them into another list in a sorted manner. We see that 20 and 23 are in sorted positions. We compare 25 and 21 and in the target list of 2 values we put 21 first, followed by 25. Similarly compare 30 and 10 these are not sorted so let's sort it and compare 65 and 15 these are also not sorted so sort it out. The final outcome is:
+
+diagram 5
+
+In the next iteration of the combining phase, we compare lists of two data values, and merge them into a list of found data values placing all in a sorted order.
+
+diagram 6
+
+After the final merging, the list should look like this −
+
+diagram 7 
+
+Now we should learn some programming aspects of merge sorting.
+
 
 ## Simple Implementation of Merge Sort
 ```java
