@@ -4,6 +4,8 @@ Quick Sort is an example of a _divide-and-conquer_ algorithmic technique. It is 
 
 **Conquer:** The two sub-arrays A[low ...q] and A[q + 1 ...high] are sorted by recursive calls to Quick sort.
 
+Partition in Quick Sort
+Following animated representation explains how to find the pivot value in an array.
 ## Algorithm
 The recursive algorithm consists of four steps:
 1) If there are one or no elements in the array to be sorted, return.
