@@ -1,11 +1,16 @@
-Quick Sort is an example of a _divide-and-conquer_ algorithmic technique. It is also called _partition exchange_ sort. It uses recursive calls for sorting the elements, and it is one of the famous algorithms among comparison-based sorting algorithms.
+In this article, we will discuss working and implementation of the Quick Sort algorithm. Quick Sort is an example of a divide-and-conquer algorithmic technique. It is also called partition exchange sort. It uses recursive calls for sorting the elements, and it is one of the famous algorithms among comparison-based sorting algorithms.
 
-**Divide:** The array A[low ...high] is partitioned into two non-empty sub-arrays A[low ...q] and A[q + 1... high], such that each element of A[low ... high] is less than or equal to each element of A[q + 1... high]. The index q is computed as part of this partitioning procedure. 
+Divide: The array A[low ...high] is partitioned into two non-empty sub-arrays A[low ...q] and A[q + 1... high], such that each element of A[low ... high] is less than or equal to each element of A[q + 1... high]. The index q is computed as part of this partitioning procedure.
 
-**Conquer:** The two sub-arrays A[low ...q] and A[q + 1 ...high] are sorted by recursive calls to Quick sort.
+Conquer: The two sub-arrays A[low ...q] and A[q + 1 ...high] are sorted by recursive calls to Quick sort.
 
-Partition in Quick Sort
+## Partition in Quick Sort
 Following animated representation explains how to find the pivot value in an array.
+
+diagram 1
+
+The pivot value divides the list into two parts. And recursively, we find the pivot for each sub-lists until all lists contains only one element.
+
 ## Algorithm
 The recursive algorithm consists of four steps:
 1) If there are one or no elements in the array to be sorted, return.
