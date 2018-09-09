@@ -1,6 +1,13 @@
-Generally “linked list” means a singly linked list. This list consists of a number of nodes in which each node has a next pointer to the following element. The link of the last node in the list is NULL, which indicates the end of the list.
+In this article, we will learn what is singly linked list and it's implementation using Java.
 
-## Declaration for a Linked List
+A singly linked list consists of a number of nodes in which each node has a next pointer to the following element. The link of the last node in the list is NULL, which indicates the end of the list.
+
+diagram here
+## Singly Linked List Implementation Using Java
+First, we need to create Node and each node we will store in a singly linked list. Each Node contains two fields, the first field contains data and the second field contains a link to next node.
+
+
+### Create Node
 Following is a type declaration for a linked list:
 ```java
 /**
@@ -50,92 +57,306 @@ public class ListNode{
 	}	
 }
 ```
-## Basic Operations on a List
+### Implementation
+Let's write a logic for below basic operations on a Linked List.
+
 1. Traversing the list
-1. Inserting an item in the list
-1. Deleting an item from the list
+2. Inserting an item into the list
 
-### Traversing the Linked List
-
-Let us assume that the head points to the first node of the list. To traverse the list we do the following.
-• Follow the pointers.
-• Display the contents of the nodes (or count) as they are traversed.
-• Stop when the next pointer points to NULL.
-diagram here
-
-**Find Length of a Linked List**
-
-The _getCount()_ method takes a linked list as input and counts the number of nodes in the list.
-```java
-/* Returns count of nodes in linked list */
-	public int getCount() {
-		Node temp = head;
-		int count = 0;
-		while (temp != null) {
-			count++;
-			temp = temp.next;
-		}
-		return count;
-	}
-```
-Time Complexity: O(n), for scanning the list of size n. Space Complexity: O(1), for creating a temporary variable.
-
-## Singly Linked List Insertion
 Insertion into a singly-linked list has three cases:
 * Inserting a new node before the head (at the beginning)
 * Inserting a new node after the tail (at the end of the list)
 * Inserting a new node at the middle of the list (random location)
+3. Deleting an item from the list
 
-Note: To insert an element in the linked list at some position p, assume that after inserting the element the position of this new node is p.
-
-### Inserting a Node in Singly Linked List at the Beginning
-In this case, a new node is inserted before the current head node. Only one next pointer needs to be modified (new node’s next pointer) and it can be done in two steps:
-
-- Update the next pointer of new node, to point to the current head.
-Diagrma here
-- Update head pointer to point to the new node.
-
-### Inserting a Node in Singly Linked List at the Ending
-In this case, we need to modify two next pointers (last nodes next pointer and new nodes next pointer).
-- New nodes next pointer points to NULL.
-- Last nodes next pointer points to the new node.
-
-### Inserting a Node in Singly Linked List at the Middle
-Let us assume that we are given a position where we want to insert the new node. In this case also, we need to modify two next pointers.
-- If we want to add an element at position 3 then we stop at position 2. That means we traverse 2 nodes and insert the new node. For simplicity let us assume that the second node is called position node. The new node points to the next node of the position where we want to add this node.
-
-diagram here
-
-- Position node’s next pointer now points to the new node.
-Note: We can implement the three variations of the insert operation separately.
-
-Time Complexity: O(n), since, in the worst case, we may need to insert the node at the end of the list.
-
-Space Complexity: O(1), for creating one temporary variable.
-
-## Singly Linked List Deletion
 Similar to insertion, here we also have three cases.
 * Deleting the first node
 * Deleting the last node
 * Deleting an intermediate node
-### Deleting the First Node in Singly Linked List
-First node (current head node) is removed from the list. It can be done in two steps:
-* Create a temporary node which will point to the same node as that of head.
-* Now, move the head nodes pointer to the next node and dispose of the temporary node.
-### Deleting the Last node in Singly Linked List
-In this case, the last node is removed from the list. This operation is a bit trickier than removing the first node,  because the algorithm should find a node, which is previous to the tail. It can be done in three steps:
-- Traverse the list and while traversing maintain the previous node address also. By the time we reach the end of the list, we will have two pointers, one pointing to the tail node and the other pointing to the node before the tail node.
-- Update previous node’s next pointer with NULL.
-- Dispose of the tail node.
-### Deleting an Intermediate Node in Singly Linked List
-In this case, the node to be removed is always located between two nodes. Head and tail links are not updated in this case. Such a removal can be done in two steps:
 
-- Similar to the previous case, maintain the previous node while traversing the list. Once we find the node to be deleted, change the previous node’s next pointer to the next pointer of the node to be deleted.
-- Dispose of the current node to be deleted
+```java
+package com.javaguides.javads.lists;
 
-Time Complexity: O(n). In the worst case, we may need to delete the node at the end of the list.
-Space Complexity: O(1). Since, we are creating only one temporary variable.
+/**
+ * Linked List data structure implementation using Java.
+ * @author Ramesh Fadatare
+ *
+ */
+public class LinkedList {
+	/** This class has a default constructor: */
+	public LinkedList() {
+		length = 0;
+	}
 
-## Deleting Singly Linked List
-This works by storing the current node in some temporary variable and freeing the current node. After freeing the current node, go to the next node with a temporary variable and repeat this process for all nodes.
-Time Complexity: O(n), for scanning the complete list of size n. Space Complexity: O(1), for temporary variable.
+	/** This is the only field of the class. It holds the head of the list */
+	ListNode head;
+
+	/** Length of the linked list. */
+	private int length;
+
+	/** Return the first node in the list. */
+	public synchronized ListNode getHead() {
+		return head;
+	}
+
+	/** Insert a node at the beginning of the list. */
+	public synchronized void insertAtBegin(ListNode node) {
+		node.setNext(head);
+		head = node;
+		length++;
+	}
+
+	/** Insert a node at the end of the list. */
+	public synchronized void insertAtEnd(ListNode node) {
+		if (head == null) {
+			head = node;
+		} else {
+			ListNode p, q;
+			for (p = head; (q = p.getNext()) != null; p = q) {
+			}
+			p.setNext(node);
+		}
+		length++;
+	}
+
+	/**
+	 * Add a new value to the list at a given position. All values at that
+	 * position to the end move over to make room.
+	 */
+	public void insert(int data, int position) {
+		// fix the position
+		if (position < 0) {
+			position = 0;
+		}
+		if (position > length) {
+			position = length;
+		}
+
+		// if the list is empty, make it be the only element
+		if (head == null) {
+			head = new ListNode(data);
+		}
+		// if adding at the front of the list...
+		else if (position == 0) {
+			ListNode temp = new ListNode(data);
+			temp.next = head;
+			head = temp;
+		}
+		// else find the correct position and insert
+		else {
+			ListNode temp = head;
+			for (int i = 1; i < position; i += 1) {
+				temp = temp.getNext();
+			}
+			ListNode newNode = new ListNode(data);
+			newNode.next = temp.next;
+			temp.setNext(newNode);
+		}
+		// the list is now one value longer
+		length += 1;
+	}
+
+	/** Remove and return the node at the head of the list. */
+	public synchronized ListNode removeFromBegin() {
+		ListNode node = head;
+		if (node != null) {
+			head = node.getNext();
+			node.setNext(null);
+		}
+		return node;
+	}
+
+	/** Remove and return the node at the end of the list. */
+	public synchronized ListNode getLast() {
+		if (head == null) {
+			return null;
+		}
+		if (head.getNext() == null) {
+			return head;
+		}
+		ListNode p = head.getNext();
+		while (p.getNext() != null) {
+			p = p.getNext();
+		}
+		return p;
+	}
+
+	/** Remove and return the node at the end of the list. */
+	public synchronized ListNode removeFromEnd() {
+		if (head == null) {
+			return null;
+		}
+		ListNode p = head, q = null, next = head.getNext();
+		if (next == null) {
+			head = null;
+			// reduce the length of the list
+			length -= 1;
+			return p;
+		}
+		while ((next = p.getNext()) != null) {
+			q = p;
+			p = next;
+		}
+		q.setNext(null);
+		// reduce the length of the list
+		length -= 1;
+		return p;
+	}
+
+	/**
+	 * Remove a node matching the specified node from the list. Use equals()
+	 * instead of == to test for a matched node.
+	 */
+	public synchronized void removeMatched(ListNode node) {
+		if (head == null) {
+			return;
+		}
+		if (node.equals(head)) {
+			head = head.getNext();
+			// reduce the length of the list
+			length -= 1;
+			return;
+		}
+		ListNode p = head, q = null;
+		while ((q = p.getNext()) != null) {
+			if (node.equals(q)) {
+				p.setNext(q.getNext());
+				// reduce the length of the list
+				length -= 1;
+				return;
+			}
+			p = q;
+		}
+	}
+
+	/**
+	 * Remove the value at a given position. If the position is less than 0,
+	 * remove the value at position 0. If the position is greater than 0, remove
+	 * the value at the last position.
+	 */
+	public void remove(int position) {
+		// fix position
+		if (position < 0) {
+			position = 0;
+		}
+
+		if (position >= length) {
+			position = length - 1;
+		}
+
+		// if nothing in the list, do nothing
+		if (head == null) {
+			return;
+		}
+
+		// if removing the head element...
+		if (position == 0) {
+			head = head.getNext();
+		}
+		// else advance to the correct position and remove
+		else {
+			ListNode temp = head;
+			for (int i = 1; i < position; i += 1) {
+				temp = temp.getNext();
+			}
+			temp.setNext(temp.getNext().getNext());
+		}
+		// reduce the length of the list
+		length -= 1;
+	}
+
+	/**
+	 * Return a string representation of this collection, in the form
+	 * ["str1","str2",...].
+	 */
+	public String toString() {
+		String result = "[";
+		if (head == null) {
+			return result + "]";
+		}
+		result = result + head.getData();
+		ListNode temp = head.getNext();
+		while (temp != null) {
+			result = result + "," + temp.getData();
+			temp = temp.getNext();
+		}
+		return result + "]";
+	}
+
+	/** Return the current length of the list. */
+	public int length() {
+		return length;
+	}
+
+	/**
+	 * Find the position of the first value that is equal to a given value. The
+	 * equals method us used to determine equality.
+	 */
+	public int getPosition(int data) {
+		// go looking for the data
+		ListNode temp = head;
+		int pos = 0;
+		while (temp != null) {
+			if (temp.getData() == data) {
+				// return the position if found
+				return pos;
+			}
+			pos += 1;
+			temp = temp.getNext();
+		}
+		// else return -1
+		return Integer.MIN_VALUE;
+	}
+
+	/** Size of the list. */
+	public boolean isEmpty() {
+		return length == 0;
+	}
+
+	/** Remove everything from the list. */
+	public void clearList() {
+		head = null;
+		length = 0;
+	}
+
+	public static void main(String[] args) {
+		LinkedList linkedList = new LinkedList();
+		linkedList.insert(10, 1);
+		linkedList.insert(20, 2);
+		linkedList.insert(30, 3);
+		linkedList.insert(40, 4);
+		// insert node at bigin of linkedlist
+		ListNode firstNode = new ListNode();
+		firstNode.setdata(0);
+		linkedList.insertAtBegin(firstNode);
+		// insert node at end of linkedlist
+		ListNode lastNode = new ListNode();
+		lastNode.setdata(50);
+		linkedList.insertAtEnd(lastNode);
+
+		System.out.println(" Head of the linked list : " + linkedList.getHead());
+		System.out.println(" Last of the linked list : " + linkedList.getLast());
+		System.out.println(" Postion of the node data 10 : " + linkedList.getPosition(10));
+
+		// remove node by position
+		linkedList.remove(1);
+
+		// remove node from begin
+		linkedList.removeFromBegin();
+
+		// Remove node from end
+		linkedList.removeFromEnd();
+
+		System.out.println(" Head of the linked list : " + linkedList.getHead());
+		System.out.println(" Last of the linked list : " + linkedList.getLast());
+	}
+}
+```
+Output:
+```
+ Head of the linked list : 0
+ Last of the linked list : 50
+ Postion of the node data 10 : 1
+ Head of the linked list : 20
+ Last of the linked list : 40
+```
