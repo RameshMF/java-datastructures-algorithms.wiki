@@ -1,3 +1,5 @@
+
+In this article, we will quickly look into what is linked list?, comparison with Arrays, advantage and disadvantages over Arrays and types of linked lists.
 ## What is a Linked List?
 A linked list is a data structure used for storing collections of data. A linked list has the following
 properties.
